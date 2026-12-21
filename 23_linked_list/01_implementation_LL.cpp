@@ -15,7 +15,7 @@ public:
     }
     ~Node()
     {
-        // cout << "~Node " << data << "\n";
+        cout << "~Node " << data << "\n";
         if (nextPtr != NULL)
         {
             delete nextPtr;
@@ -39,7 +39,7 @@ public:
     }
     ~List()
     {
-        // cout << "~List"<< "\n";
+        cout << "~List"<< "\n";
         if (head != NULL)
         {
             delete head;
@@ -87,7 +87,59 @@ public:
         }
         cout << "NULL\n";
     }
+    
+    int size(){
+        int sz = 0;
+        Node *temp = head;
+        while (temp != NULL)
+        {
+            sz++;
+            temp = temp->nextPtr;
+        }
+        cout << "NULL\n";
+        return sz;
+    }
 
+    int searchKey(int key)
+    {
+        Node *temp = head;
+        int idx = 0;
+        while (temp != NULL)
+        {
+            if (temp->data == key)
+            {
+                return idx;
+            }
+            temp = temp->nextPtr;
+            idx++;
+        }
+        return -1;
+    }
+    
+    int recursiveSerach(Node *temp, int key)
+    {
+        // base case
+        if (temp == NULL)
+        {
+            return -1;
+        }
+        if (temp->data == key)
+        {
+            return 0;
+        }
+        int idx = recursiveSerach(temp->nextPtr, key);
+
+        if (idx == -1)
+        {
+            return -1;
+        }
+        else
+        {
+
+            return idx + 1;
+        }
+    }
+    
     void insertMiddle(int val, int pos)
     {
         Node *newNode = new Node(val);
@@ -103,6 +155,7 @@ public:
         newNode->nextPtr = temp->nextPtr;
         temp->nextPtr = newNode;
     }
+  
     void pop_front()
     {
         if (head == NULL)
@@ -115,6 +168,7 @@ public:
         temp->nextPtr = NULL;
         delete temp;
     }
+  
     void pop_back()
     {
         Node *temp = head;
@@ -127,21 +181,56 @@ public:
         delete tail;
         tail = temp;
     }
+   
+    void reverse()
+    {
+        Node *current = head;
+        Node *prev = NULL;
+        while (current != NULL)
+        {
+            Node *next = current->nextPtr;
+
+            current->nextPtr = prev;
+
+            prev = current;
+            // current = current->nextPtr;
+            current = next;
+        }
+        head = prev;
+    }
+    
+    int find_and_remove(int n)
+
+    {
+        int s = size();
+        Node *prev = head;
+        for (int i = 0; i < (s - n); i++)
+        {
+            prev = prev->nextPtr;
+        }
+        prev->nextPtr = prev->nextPtr->nextPtr;
+    }
 };
 
 int main()
 {
     List ll;
-    ll.push_front(4);
-    ll.push_front(3);
-    ll.push_front(2);
-    ll.push_front(1);
+    ll.push_back(4);
+    ll.push_back(3);
+    ll.push_back(2);
+    ll.push_back(1);
     ll.insertMiddle(5, 2);
     ll.printList();
     // ll.pop_front();
+    // ll.pop_back();
     // ll.pop_front();
-    ll.pop_back();
-    ll.printList();
+    // ll.printList();
+    // ll.pop_front();
+    // ll.printList();
+    // cout << ll.searchKey(5) << "\n";
+    // cout << ll.recursiveSerach(ll.head, 5) << "\n";
+    // ll.reverse();/
+    // ll.printList();
 
     return 0;
 }
